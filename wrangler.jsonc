@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "wedding-quest",
+  "pages_build_output_dir": ".",
+  "compatibility_date": "2026-11-27",
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "wedding-quest-media",
+      "preview_bucket_name": "wedding-quest-media-preview"
+    }
+  ]
+}

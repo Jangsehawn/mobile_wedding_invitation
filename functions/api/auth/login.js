@@ -1,0 +1,27 @@
+import { cleanText, fail, json } from "../../_shared/http.js";
+
+export async function onRequestPost({ request, env }) {
+  try {
+    const input = await request.json();
+    const response = await fetch(`${env.SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+      method: "POST",
+      headers: {
+        apikey: env.SUPABASE_PUBLISHABLE_KEY,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        email: cleanText(input.email, 200),
+        password: String(input.password || "")
+      })
+    });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok) return fail("이메일 또는 비밀번호를 확인해 주세요.", 401);
+    return json({
+      access_token: payload.access_token,
+      expires_in: payload.expires_in,
+      user: { id: payload.user?.id, email: payload.user?.email }
+    });
+  } catch (error) {
+    return fail(error.message, 500);
+  }
+}

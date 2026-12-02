@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "include": ["/api/*", "/media/*", "/i/*"],
+  "exclude": ["/assets/*", "/styles.css", "/app.js", "/cloud-client.js", "/wedding-config.js", "/sw.js"]
+}

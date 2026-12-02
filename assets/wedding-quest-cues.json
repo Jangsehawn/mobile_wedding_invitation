@@ -1,0 +1,440 @@
+{
+  "durationMs": 199960,
+  "initialScene": "title",
+  "cues": [
+    {
+      "id": "01-01",
+      "section": "Intro",
+      "lyric": "조금 늦게 시작된 우리의 이야기",
+      "scene": "hapjeong-alley",
+      "atMs": 5079
+    },
+    {
+      "id": "01-02",
+      "section": "Intro",
+      "lyric": "그날의 합정에서 여기까지",
+      "scene": null,
+      "atMs": 8860
+    },
+    {
+      "id": "02-01",
+      "section": "Verse 1",
+      "lyric": "합정에서 처음 만난 그날",
+      "scene": "hapjeong-cafe",
+      "atMs": 13944
+    },
+    {
+      "id": "02-02",
+      "section": "Verse 1",
+      "lyric": "나는 조금 늦어버렸지",
+      "scene": null,
+      "atMs": 18844
+    },
+    {
+      "id": "02-03",
+      "section": "Verse 1",
+      "lyric": "먹물 리조또를 고른 나를 보고",
+      "scene": "risotto",
+      "atMs": 24645
+    },
+    {
+      "id": "02-04",
+      "section": "Verse 1",
+      "lyric": "어이없던 너의 표정 생각나",
+      "scene": null,
+      "atMs": 28444
+    },
+    {
+      "id": "02-05",
+      "section": "Verse 1",
+      "lyric": "효창동 작은 도자기 공방",
+      "scene": "pottery",
+      "atMs": 33427
+    },
+    {
+      "id": "02-06",
+      "section": "Verse 1",
+      "lyric": "나는 메타몽, 너는 미피 접시",
+      "scene": null,
+      "atMs": 37744
+    },
+    {
+      "id": "02-07",
+      "section": "Verse 1",
+      "lyric": "서툰 손으로 빚었던 그날처럼",
+      "scene": null,
+      "atMs": 43927
+    },
+    {
+      "id": "02-08",
+      "section": "Verse 1",
+      "lyric": "우리도 조금씩 모양을 갖춰갔지",
+      "scene": null,
+      "atMs": 47927
+    },
+    {
+      "id": "03-01",
+      "section": "Pre-Chorus",
+      "lyric": "용산에서 먹던 따뜻한 샤브샤브",
+      "scene": "yongsan-shabu",
+      "atMs": 51779
+    },
+    {
+      "id": "03-02",
+      "section": "Pre-Chorus",
+      "lyric": "그날 우린 서로의 맘을 알았고",
+      "scene": null,
+      "atMs": 54146
+    },
+    {
+      "id": "03-03",
+      "section": "Pre-Chorus",
+      "lyric": "만족오향족발 앞에선",
+      "scene": "jokbal",
+      "atMs": 56594
+    },
+    {
+      "id": "03-04",
+      "section": "Pre-Chorus",
+      "lyric": "이름처럼 참 만족했던 우리",
+      "scene": null,
+      "atMs": 59077
+    },
+    {
+      "id": "04-01",
+      "section": "Chorus",
+      "lyric": "안산에서 일산까지",
+      "scene": "route-first",
+      "atMs": 61711
+    },
+    {
+      "id": "04-02",
+      "section": "Chorus",
+      "lyric": "너를 만나러 가던 수많은 길",
+      "scene": null,
+      "atMs": 63894
+    },
+    {
+      "id": "04-03",
+      "section": "Chorus",
+      "lyric": "멀게만 느껴졌던 거리도",
+      "scene": null,
+      "atMs": 66277
+    },
+    {
+      "id": "04-04",
+      "section": "Chorus",
+      "lyric": "네가 있어 설레는 여행이 됐어",
+      "scene": null,
+      "atMs": 68794
+    },
+    {
+      "id": "04-05",
+      "section": "Chorus",
+      "lyric": "꽃 한 송이에 웃는 너",
+      "scene": "flower-first",
+      "atMs": 71094
+    },
+    {
+      "id": "04-06",
+      "section": "Chorus",
+      "lyric": "그 모습을 바라보는 나",
+      "scene": null,
+      "atMs": 73543
+    },
+    {
+      "id": "04-07",
+      "section": "Chorus",
+      "lyric": "수많은 사람들 중에서",
+      "scene": null,
+      "atMs": 76027
+    },
+    {
+      "id": "04-08",
+      "section": "Chorus",
+      "lyric": "내가 찾은 사람은 너야",
+      "scene": null,
+      "atMs": 79211
+    },
+    {
+      "id": "05-01",
+      "section": "Verse 2",
+      "lyric": "안산에서 자전거 배우던 날",
+      "scene": "ansan-bike",
+      "atMs": 83295
+    },
+    {
+      "id": "05-02",
+      "section": "Verse 2",
+      "lyric": "서툰 너의 곁을 지켜주고",
+      "scene": null,
+      "atMs": 85195
+    },
+    {
+      "id": "05-03",
+      "section": "Verse 2",
+      "lyric": "민둥산의 가파른 길에서는",
+      "scene": "mindeungsan",
+      "atMs": 88164
+    },
+    {
+      "id": "05-04",
+      "section": "Verse 2",
+      "lyric": "서로의 손을 잡고 올라갔지",
+      "scene": null,
+      "atMs": 90013
+    },
+    {
+      "id": "05-05",
+      "section": "Verse 2",
+      "lyric": "잠실과 명동, 광화문 골목",
+      "scene": "seoul-dates",
+      "atMs": 92494
+    },
+    {
+      "id": "05-06",
+      "section": "Verse 2",
+      "lyric": "동묘의 완구거리, 세운상가",
+      "scene": null,
+      "atMs": 94844
+    },
+    {
+      "id": "05-07",
+      "section": "Verse 2",
+      "lyric": "여의도 봄꽃길과 마곡까지",
+      "scene": null,
+      "atMs": 97894
+    },
+    {
+      "id": "05-08",
+      "section": "Verse 2",
+      "lyric": "우리 발길 닿는 곳마다 추억이 돼",
+      "scene": null,
+      "atMs": 100311
+    },
+    {
+      "id": "06-01",
+      "section": "Pre-Chorus 2",
+      "lyric": "카페에서 나란히 공부하던 밤",
+      "scene": "study-cafe",
+      "atMs": 103047
+    },
+    {
+      "id": "06-02",
+      "section": "Pre-Chorus 2",
+      "lyric": "서로의 내일을 응원해 주고",
+      "scene": null,
+      "atMs": 105711
+    },
+    {
+      "id": "06-03",
+      "section": "Pre-Chorus 2",
+      "lyric": "네가 바라던 새 출발을 이룬 날",
+      "scene": "new-start",
+      "atMs": 107644
+    },
+    {
+      "id": "06-04",
+      "section": "Pre-Chorus 2",
+      "lyric": "누구보다 기뻤던 나였어",
+      "scene": null,
+      "atMs": 110144
+    },
+    {
+      "id": "07-01",
+      "section": "Chorus",
+      "lyric": "안산에서 일산까지",
+      "scene": "route-memories",
+      "atMs": 112677
+    },
+    {
+      "id": "07-02",
+      "section": "Chorus",
+      "lyric": "너를 만나러 가던 수많은 길",
+      "scene": null,
+      "atMs": 114827
+    },
+    {
+      "id": "07-03",
+      "section": "Chorus",
+      "lyric": "멀게만 느껴졌던 거리도",
+      "scene": null,
+      "atMs": 117244
+    },
+    {
+      "id": "07-04",
+      "section": "Chorus",
+      "lyric": "네가 있어 설레는 여행이 됐어",
+      "scene": null,
+      "atMs": 119643
+    },
+    {
+      "id": "07-05",
+      "section": "Chorus",
+      "lyric": "꽃 한 송이에 웃는 너",
+      "scene": "flower-reprise",
+      "atMs": 122129
+    },
+    {
+      "id": "07-06",
+      "section": "Chorus",
+      "lyric": "그 모습을 바라보는 나",
+      "scene": null,
+      "atMs": 124546
+    },
+    {
+      "id": "07-07",
+      "section": "Chorus",
+      "lyric": "수많은 사람들 중에서",
+      "scene": null,
+      "atMs": 126994
+    },
+    {
+      "id": "07-08",
+      "section": "Chorus",
+      "lyric": "내가 찾은 사람은 너야",
+      "scene": null,
+      "atMs": 130328
+    },
+    {
+      "id": "08-01",
+      "section": "Bridge",
+      "lyric": "제주의 푸른 이끼숲 사이",
+      "scene": "jeju-forest",
+      "atMs": 133627
+    },
+    {
+      "id": "08-02",
+      "section": "Bridge",
+      "lyric": "바람 부는 보리밭에서 웃던 우리",
+      "scene": "jeju-barley",
+      "atMs": 138445
+    },
+    {
+      "id": "08-03",
+      "section": "Bridge",
+      "lyric": "안동에 작은 나무를 심으며",
+      "scene": "andong-tree",
+      "atMs": 141511
+    },
+    {
+      "id": "08-04",
+      "section": "Bridge",
+      "lyric": "함께할 내일도 그려봤지",
+      "scene": null,
+      "atMs": 144061
+    },
+    {
+      "id": "08-05",
+      "section": "Bridge",
+      "lyric": "미피와 짱구를 좋아하는 너",
+      "scene": "favorite-things",
+      "atMs": 147097
+    },
+    {
+      "id": "08-06",
+      "section": "Bridge",
+      "lyric": "축제와 커피, 무한리필도",
+      "scene": null,
+      "atMs": 151211
+    },
+    {
+      "id": "08-07",
+      "section": "Bridge",
+      "lyric": "나는 요리하고 운동하는 걸 좋아하지만",
+      "scene": null,
+      "atMs": 154428
+    },
+    {
+      "id": "08-08",
+      "section": "Bridge",
+      "lyric": "그중 제일 좋은 건 역시 너야",
+      "scene": null,
+      "atMs": 158546
+    },
+    {
+      "id": "09-01",
+      "section": "Final Chorus",
+      "lyric": "안산에서 일산까지",
+      "scene": "route-final",
+      "atMs": 161196
+    },
+    {
+      "id": "09-02",
+      "section": "Final Chorus",
+      "lyric": "참 많은 길을 함께 걸어왔어",
+      "scene": null,
+      "atMs": 163778
+    },
+    {
+      "id": "09-03",
+      "section": "Final Chorus",
+      "lyric": "이제는 서로를 만나러 가는 길 대신",
+      "scene": "routes-merge",
+      "atMs": 166411
+    },
+    {
+      "id": "09-04",
+      "section": "Final Chorus",
+      "lyric": "같은 집으로 돌아가는 우리",
+      "scene": "home-arrival",
+      "atMs": 168311
+    },
+    {
+      "id": "09-05",
+      "section": "Final Chorus",
+      "lyric": "봄꽃이 피고 계절이 지나도",
+      "scene": "seasons",
+      "atMs": 170726
+    },
+    {
+      "id": "09-06",
+      "section": "Final Chorus",
+      "lyric": "우리의 이야기는 계속될 거야",
+      "scene": null,
+      "atMs": 173177
+    },
+    {
+      "id": "09-07",
+      "section": "Final Chorus",
+      "lyric": "조금 늦게 시작한 첫 만남이",
+      "scene": "first-meeting-flashback",
+      "atMs": 175477
+    },
+    {
+      "id": "09-08",
+      "section": "Final Chorus",
+      "lyric": "평생을 함께할 약속이 됐어",
+      "scene": "promise",
+      "atMs": 178463
+    },
+    {
+      "id": "10-01",
+      "section": "Outro",
+      "lyric": "어디든 너와 함께라면",
+      "scene": "home-at-night",
+      "atMs": 180978
+    },
+    {
+      "id": "10-02",
+      "section": "Outro",
+      "lyric": "그곳이 우리의 집이야",
+      "scene": "porch-light",
+      "atMs": 183361
+    },
+    {
+      "id": "10-03",
+      "section": "Outro",
+      "lyric": "자영아, 앞으로도 잘 부탁해",
+      "scene": null,
+      "atMs": 185994
+    },
+    {
+      "id": "10-04",
+      "section": "Outro",
+      "lyric": "우리 오래오래 행복하자",
+      "scene": "wedding-invite",
+      "atMs": 188495
+    }
+  ]
+}

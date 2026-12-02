@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#24312f" />
+    <title>Wedding Quest</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css?v=27" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <button class="brand" data-view="normal" aria-label="청첩장 첫 화면으로 이동">
+          <span class="brand-mark">WQ</span>
+          <span>
+            <strong>Wedding Quest</strong>
+            <small>세환과 자영</small>
+          </span>
+        </button>
+        <button class="story-nav-button" type="button" data-view="game">우리들의 이야기</button>
+      </header>
+
+      <main>
+        <section id="normal" class="view active invitation-view">
+          <section class="invitation-hero" aria-labelledby="coupleNames">
+            <figure class="hero-photo-wrap">
+              <img
+                class="hero-photo"
+                src="assets/wedding-hero.jpg"
+                alt="정원에서 함께 선 신랑 세환과 신부 자영"
+                width="1200"
+                height="1500"
+              />
+            </figure>
+            <div class="invitation-title">
+              <p class="invitation-kicker">We are getting married</p>
+              <h1 id="coupleNames"><span>세환</span><i aria-hidden="true">&amp;</i><span>자영</span></h1>
+              <p class="wedding-date">2027년 3월 6일 토요일 <b>오후 1시</b></p>
+              <p class="wedding-place">더에스비 · 전문건설회관 3층</p>
+              <a class="venue-cta" href="#venue-info">예식장 보기</a>
+            </div>
+          </section>
+
+          <section class="invitation-message" aria-labelledby="invitationMessageTitle">
+            <p class="section-label">Invitation</p>
+            <h2 id="invitationMessageTitle">저희 두 사람,<br />같은 길을 걷습니다</h2>
+            <div class="floral-rule" aria-hidden="true"><span></span></div>
+            <p>
+              서로의 가장 좋은 친구가 되어<br />
+              평생을 함께하기로 약속했습니다.<br />
+              소중한 날, 귀한 걸음으로 축복해 주세요.
+            </p>
+            <div class="family-lines" aria-label="혼주와 신랑 신부 관계">
+              <p><b>장영원 문형아</b>의 장남 <strong>세환</strong></p>
+              <p><b>윤종두 진미남</b>의 장녀 <strong>자영</strong></p>
+            </div>
+          </section>
+
+          <figure class="featured-wedding-photo">
+            <img id="featuredWeddingPhoto" src="assets/wedding-walk.jpg" alt="세환과 자영의 웨딩 사진" />
+          </figure>
+
+          <section class="wedding-calendar-section" aria-labelledby="calendarTitle">
+            <p class="section-label">Save the Date</p>
+            <h2 id="calendarTitle">2027년 3월</h2>
+            <div class="wedding-calendar" role="grid" aria-label="2027년 3월 달력, 6일 결혼식">
+              <div class="calendar-weekdays" role="row">
+                <span role="columnheader">일</span><span role="columnheader">월</span><span role="columnheader">화</span><span role="columnheader">수</span><span role="columnheader">목</span><span role="columnheader">금</span><span role="columnheader">토</span>
+              </div>
+              <div class="calendar-days" role="rowgroup">
+                <span class="empty"></span>
+                <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><strong aria-label="3월 6일 결혼식">6</strong>
+                <span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span>
+                <span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span>
+                <span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span>
+                <span>28</span><span>29</span><span>30</span><span>31</span>
+              </div>
+            </div>
+            <div class="calendar-divider" aria-hidden="true"></div>
+            <div class="dday-block" aria-label="결혼식까지 남은 시간">
+              <p class="dday-label">COUNTDOWN TO OUR DAY</p>
+              <div class="dday-timer">
+                <div><strong id="countdownDays">0</strong><span>일</span></div>
+                <i>:</i>
+                <div><strong id="countdownHours">0</strong><span>시간</span></div>
+                <i>:</i>
+                <div><strong id="countdownMinutes">0</strong><span>분</span></div>
+              </div>
+              <p class="dday-sentence">장세환 <span aria-hidden="true">♥</span> 윤자영의 결혼식이 <b id="countdownSentenceDays">0</b>일 남았습니다.</p>
+            </div>
+          </section>
+
+          <section id="venue-info" class="venue-section" aria-label="예식장 안내">
+            <div class="venue-location">
+              <p class="venue-name">더에스비</p>
+              <p>전문건설회관 3층</p>
+              <address>서울특별시 동작구 보라매로5길 15</address>
+            </div>
+            <div class="map-actions">
+              <a href="https://map.kakao.com/link/search/%EB%8D%94%EC%97%90%EC%8A%A4%EB%B9%84%EC%9B%A8%EB%94%A9%EC%BB%A8%EB%B2%A4%EC%85%98" target="_blank" rel="noreferrer">카카오맵</a>
+              <a href="https://map.naver.com/p/search/%EB%8D%94%EC%97%90%EC%8A%A4%EB%B9%84%EC%9B%A8%EB%94%A9%EC%BB%A8%EB%B2%A4%EC%85%98" target="_blank" rel="noreferrer">네이버지도</a>
+            </div>
+            <section class="transport-details" aria-labelledby="transportTitle">
+              <h3 id="transportTitle">교통 및 주차 안내</h3>
+              <div class="transport-content">
+                <dl>
+                  <div><dt>지하철</dt><dd>신림선 보라매병원역 2번 출구에서 건물 지하로 바로 연결</dd></div>
+                  <div><dt>위치</dt><dd>전문건설회관 3층 더에스비 웨딩컨벤션</dd></div>
+                  <div><dt>주차</dt><dd>전문건설회관 주차장 이용, 하객 3시간 무료</dd></div>
+                </dl>
+              </div>
+            </section>
+          </section>
+
+          <section class="wedding-gallery" aria-labelledby="storyGalleryTitle">
+            <div class="story-gallery-head">
+              <div>
+                <p class="section-label">Our Story</p>
+                <h2 id="storyGalleryTitle">우리들의 순간</h2>
+              </div>
+              <div class="story-gallery-controls">
+                <button id="storyPhotoPrev" type="button" aria-label="이전 사진" title="이전 사진">‹</button>
+                <button id="storyPhotoNext" type="button" aria-label="다음 사진" title="다음 사진">›</button>
+              </div>
+            </div>
+            <div id="storyPhotoTrack" class="story-photo-track" aria-live="polite"></div>
+            <p id="storyPhotoCount" class="story-photo-count">0장의 사진</p>
+            <div class="story-photo-index-head">
+              <strong>전체 사진</strong>
+              <span>사진을 누르면 크게 볼 수 있어요</span>
+            </div>
+            <div id="storyPhotoIndex" class="story-photo-index" aria-label="전체 웨딩 사진"></div>
+          </section>
+
+          <div class="invitation-content-rest">
+            <button class="game-entry-button" type="button" data-view="game">
+              <strong>WEDDING QUEST</strong>
+              <small>우리들의 이야기</small>
+              <span>STORY START</span>
+            </button>
+            <article class="panel account-panel">
+              <h3>마음 전하실 곳</h3>
+              <div class="account-row"><span>신랑 세환</span><code>국민 123456-78-901234</code><button data-copy="국민 123456-78-901234">복사</button></div>
+              <div class="account-row"><span>신부 자영</span><code>신한 110-123-456789</code><button data-copy="신한 110-123-456789">복사</button></div>
+              <div class="account-row"><span>신랑 혼주</span><code>우리 1002-000-111222</code><button data-copy="우리 1002-000-111222">복사</button></div>
+              <div class="account-row"><span>신부 혼주</span><code>하나 333-910012-34567</code><button data-copy="하나 333-910012-34567">복사</button></div>
+            </article>
+          
+          <div class="forms-grid">
+            <form id="rsvpForm" class="panel form-panel">
+              <h3>참석 여부 알려주기</h3>
+              <label>이름<input name="name" required autocomplete="name" /></label>
+              <label>구분<select name="side"><option>신랑측</option><option>신부측</option></select></label>
+              <label>참석 여부<select name="attending"><option>참석</option><option>불참</option><option>미정</option></select></label>
+              <label>식사 여부<select name="meal"><option>식사함</option><option>식사 안 함</option><option>미정</option></select></label>
+              <label>동행 인원<input name="companions" type="number" min="0" value="0" /></label>
+              <label class="wide">축하 메시지<textarea name="message" rows="3"></textarea></label>
+              <button class="primary wide" type="submit">참석 의사 보내기</button>
+            </form>
+
+            <form id="photoForm" class="panel form-panel photo-guestbook-form">
+              <div class="wide form-heading">
+                <p class="section-label">Photo Guestbook</p>
+                <h3>사진 방명록</h3>
+                <p>결혼식의 한 장면과 축하 메시지를 함께 남겨주세요.</p>
+              </div>
+              <label>이름<input name="name" required /></label>
+              <label>사진 주제<select name="category" id="photoCategory"></select></label>
+              <label class="wide photo-file-field">
+                사진
+                <input name="photo" type="file" accept="image/*" multiple required />
+                <small id="photoFileHint">한 번에 최대 10장까지 선택할 수 있습니다.</small>
+              </label>
+              <label class="wide">축하 메시지<textarea name="caption" required maxlength="120" rows="4"></textarea></label>
+              <label>공개 여부<select name="isPublic"><option value="true">공개</option><option value="false">비공개</option></select></label>
+              <button class="primary" type="submit">사진과 글 남기기</button>
+            </form>
+          </div>
+          </div>
+        </section>
+
+        <section id="game" class="view game-view" aria-label="우리들의 이야기 게임">
+          <div class="quest-frame">
+            <header class="quest-topbar">
+              <button id="gameBack" type="button">〈 청첩장</button>
+              <div class="quest-progress" aria-label="이야기 진행률">
+                <strong id="gameChapterNumber">00 / 35</strong>
+                <div id="memoryFragments" class="memory-fragments" aria-label="추억 조각 0개"></div>
+              </div>
+              <button id="gameMusicToggle" type="button">음악 켜기</button>
+            </header>
+
+            <section id="gameTitleScreen" class="game-title-screen">
+              <div class="pixel-scene title-pixel-scene">
+                <img src="assets/game/scene-01.jpg" alt="비가 그친 합정 골목의 따뜻한 카페" />
+                <img class="title-character title-sehwan" src="assets/game/sehwan.png" alt="세환 캐릭터" />
+                <img class="title-character title-jayoung" src="assets/game/jayoung.png" alt="자영 캐릭터" />
+              </div>
+              <div class="game-title-copy">
+                <p>WEDDING QUEST</p>
+                <h1>같은 집으로<br />돌아가는 길</h1>
+                <span id="gameDuration">35개의 장면 · 음악과 함께하는 이야기</span>
+              </div>
+              <fieldset class="perspective-select">
+                <legend>누구의 마음으로 시작할까요?</legend>
+                <button class="perspective-option is-selected" type="button" data-perspective="sehwan">
+                  <img src="assets/game/sehwan.png" alt="" /><span><b>세환 시점</b><small>조금 늦게 도착한 그날</small></span>
+                </button>
+                <button class="perspective-option" type="button" data-perspective="jayoung">
+                  <img src="assets/game/jayoung.png" alt="" /><span><b>자영 시점</b><small>카페에서 기다리던 그날</small></span>
+                </button>
+              </fieldset>
+              <div class="game-start-actions">
+                <button id="startGameWithMusic" class="game-primary" type="button">음악과 함께 시작</button>
+                <button id="gameTitleBack" class="game-text-button" type="button">청첩장으로 돌아가기</button>
+              </div>
+            </section>
+
+            <section id="gamePlayScreen" class="game-play-screen" hidden>
+              <div id="gameScene" class="pixel-scene game-scene">
+                <img id="gameSceneImage" src="assets/game/scene-01.jpg" alt="" />
+                <div id="gameRouteMap" class="game-route-map" hidden>
+                  <img src="assets/game/route-map-seoul-gyeonggi.png" alt="서울과 경기도의 실제 행정경계 지도" />
+                  <svg viewBox="0 0 100 100" aria-hidden="true">
+                    <path class="route-shadow" d="M40 81 C47 67 50 53 40 42 S33 34 31 30" />
+                    <path class="route-line" d="M40 81 C47 67 50 53 40 42 S33 34 31 30" />
+                    <circle class="route-start" cx="40" cy="81" r="2.7" />
+                    <circle class="route-end" cx="31" cy="30" r="2.7" />
+                  </svg>
+                  <span class="route-label route-label-ansan">안산</span>
+                  <span class="route-label route-label-ilsan">일산</span>
+                  <a href="https://github.com/southkorea/southkorea-maps" target="_blank" rel="noreferrer">행정경계 데이터</a>
+                </div>
+                <div class="game-character-pair" aria-hidden="true">
+                  <img src="assets/game/sehwan.png" alt="" />
+                  <img src="assets/game/jayoung.png" alt="" />
+                </div>
+                <span id="gameViewpointBadge" class="game-viewpoint-badge">세환 시점</span>
+              </div>
+              <div class="game-dialogue-panel">
+                <p id="gameChapterKicker" class="game-chapter-kicker">CHAPTER 01</p>
+                <h2 id="gameChapterTitle">조금 늦은 첫 만남</h2>
+                <p id="gameDialogue"></p>
+                <blockquote id="gameInnerThought"></blockquote>
+                <div id="gameLyrics" class="karaoke-lyrics" aria-live="polite">
+                  <p id="lyricPrevious" class="lyric-previous"></p>
+                  <p id="lyricCurrent" class="lyric-current">조금 늦게 시작된 우리의 이야기</p>
+                  <p id="lyricNext" class="lyric-next">그날의 합정에서 여기까지</p>
+                  <div class="lyric-progress" aria-hidden="true"><span id="lyricProgressBar"></span></div>
+                </div>
+                <button id="gameManualNext" class="game-text-button" type="button" hidden>다음 장면</button>
+                <p class="auto-story-note">음악과 함께 장면이 자동으로 이어집니다</p>
+              </div>
+            </section>
+
+            <section id="gameEndingScreen" class="game-ending-screen" hidden>
+              <div class="pixel-scene ending-pixel-scene">
+                <img src="assets/game/scene-42.jpg" alt="따뜻한 집 앞에서 손을 잡은 세환과 자영" />
+              </div>
+              <div class="ending-copy">
+                <p>QUEST CLEAR · 추억 조각 35 / 35</p>
+                <h2>세환 <span>♥</span> 자영</h2>
+                <blockquote>“어디든 너와 함께라면, 그곳이 우리의 집이야.”</blockquote>
+                <strong>2027. 03. 06 · 오후 1시</strong>
+                <span>더에스비 · 전문건설회관 3층</span>
+                <button id="gameEndingBack" class="game-primary" type="button">청첩장으로 돌아가기</button>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section id="admin" class="view">
+          <div id="adminLogin" class="admin-login-shell">
+            <form id="adminLoginForm" class="panel admin-login-form">
+              <p class="eyebrow">Wedding Quest Admin</p>
+              <h2>관리자 로그인</h2>
+              <label>이메일 또는 아이디<input name="username" autocomplete="username" required /></label>
+              <label>비밀번호<input name="password" type="password" autocomplete="current-password" required /></label>
+              <p id="adminLoginError" class="login-error" role="alert"></p>
+              <button class="primary" type="submit">로그인</button>
+            </form>
+          </div>
+          <div id="adminDashboard" hidden>
+            <div class="admin-dashboard-head">
+              <div>
+                <p class="eyebrow">Admin Dashboard</p>
+                <h2>청첩장 관리</h2>
+              </div>
+              <button id="adminLogout" class="admin-logout" type="button">로그아웃</button>
+            </div>
+            <article class="panel bgm-settings">
+              <div>
+                <h3>배경음악</h3>
+                <p id="currentBgmName">기본 배경음악</p>
+              </div>
+              <label class="file-picker">MP3 변경<input id="bgmFile" type="file" accept="audio/mpeg,.mp3" /></label>
+              <label class="volume-control">볼륨<input id="bgmVolume" type="range" min="0" max="1" step="0.05" value="0.35" /></label>
+              <button id="resetBgm" class="secondary" type="button">기본 음악으로</button>
+              <small>MP3 파일은 12MB 이하로 등록할 수 있습니다.</small>
+            </article>
+            <article class="panel story-photo-settings">
+              <div>
+                <h3>우리들의 이야기 사진</h3>
+                <p><span id="adminStoryPhotoCount">0</span>/30장 등록됨</p>
+              </div>
+              <label class="file-picker">사진 여러 장 추가<input id="storyPhotoFiles" type="file" accept="image/*" multiple /></label>
+              <button id="resetStoryPhotos" class="secondary" type="button">추가 사진 모두 삭제</button>
+              <small>한 번에 여러 장을 선택할 수 있으며 최대 30장까지 표시됩니다. 1번 사진은 첫 화면 메인 사진으로 사용됩니다.</small>
+            </article>
+            <div class="admin-grid">
+              <article class="panel metric"><strong id="rsvpCount">0</strong><span>참석 응답</span></article>
+              <article class="panel metric"><strong id="pendingCount">0</strong><span>승인 대기 사진</span></article>
+              <article class="panel metric"><strong id="approvedCount">0</strong><span>공개 사진</span></article>
+            </div>
+            <div class="admin-columns">
+              <article class="panel">
+                <h3>참석 응답 목록</h3>
+                <div id="rsvpList" class="admin-list"></div>
+              </article>
+              <article class="panel">
+                <h3>사진 방명록 승인</h3>
+                <div id="pendingPhotos" class="admin-list"></div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <audio id="bgmAudio" src="assets/wedding-bgm.mp3" loop preload="auto" autoplay playsinline></audio>
+    <button id="bgmToggle" class="bgm-toggle" type="button" aria-label="배경음악 재생">BGM</button>
+    <button class="admin-fab" type="button" data-view="admin" aria-label="관리자 페이지 열기">관리</button>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="wedding-config.js?v=2"></script>
+    <script src="cloud-client.js?v=2"></script>
+    <script src="app.js?v=30"></script>
+  </body>
+</html>
