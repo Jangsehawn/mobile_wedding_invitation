@@ -5,6 +5,7 @@ export function onRequestGet({ env }) {
     env.SUPABASE_URL
     && env.SUPABASE_PUBLISHABLE_KEY
     && env.SUPABASE_SECRET_KEY
+    && env.RATE_LIMIT_SALT
     && env.MEDIA
   );
   return json({ status: "ok", configured });

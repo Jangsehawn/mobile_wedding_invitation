@@ -31,18 +31,20 @@ export async function getPublishedWedding(env, slug) {
 
 export async function requireMember(context, weddingId) {
   const token = bearerToken(context.request);
-  if (!token) return null;
+  if (!token) return { ok: false, status: 401 };
   const userResponse = await fetch(`${context.env.SUPABASE_URL}/auth/v1/user`, {
     headers: {
       apikey: context.env.SUPABASE_PUBLISHABLE_KEY,
       Authorization: `Bearer ${token}`
     }
   });
-  if (!userResponse.ok) return null;
+  if (!userResponse.ok) return { ok: false, status: 401 };
   const user = await userResponse.json();
   const rows = await supabase(
     context.env,
     `/rest/v1/wedding_members?wedding_id=eq.${weddingId}&user_id=eq.${user.id}&select=role&limit=1`
   );
-  return rows[0] ? { user, role: rows[0].role } : null;
+  return rows[0]
+    ? { ok: true, user, role: rows[0].role }
+    : { ok: false, status: 403 };
 }

@@ -40,7 +40,8 @@ window.WQ_WEDDING = {
 };
 
 window.WQ_RUNTIME = {
-  apiMode: "auto",
+  apiMode: ["localhost", "127.0.0.1", ""].includes(window.location.hostname) ? "local" : "cloud",
   apiBase: "/api",
-  weddingSlug: window.WQ_WEDDING.slug
+  weddingSlug: window.WQ_WEDDING.slug,
+  sharePath: `/i/${window.WQ_WEDDING.slug}`
 };

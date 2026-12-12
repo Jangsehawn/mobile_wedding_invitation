@@ -3,6 +3,9 @@
   "name": "wedding-quest",
   "pages_build_output_dir": ".",
   "compatibility_date": "2026-11-27",
+  "vars": {
+    "WEDDING_SLUG": "sehwan-jayoung"
+  },
   "r2_buckets": [
     {
       "binding": "MEDIA",

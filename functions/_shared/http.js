@@ -6,6 +6,10 @@ export function json(data, init = {}) {
 }
 
 export function fail(message, status = 400) {
+  if (status >= 500) {
+    console.error("Wedding Quest API error", message);
+    return json({ error: "서버에서 요청을 처리하지 못했습니다." }, { status });
+  }
   return json({ error: message }, { status });
 }
 

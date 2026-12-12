@@ -410,6 +410,90 @@ dd {
   grid-column: 1 / -1;
 }
 
+.form-trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.consent-field {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 9px;
+  align-items: start;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.consent-field input {
+  width: 20px;
+  min-height: 20px;
+  margin-top: 1px;
+  padding: 0;
+  accent-color: var(--rose-deep);
+}
+
+.privacy-note {
+  margin-top: -6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.service-status {
+  position: sticky;
+  top: 63px;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3px;
+  padding: 13px 18px;
+  color: #552e2b;
+  background: #fff0eb;
+  border-bottom: 1px solid #d9aaa1;
+  font-size: 14px;
+  text-align: left;
+}
+
+.service-status[hidden] {
+  display: none;
+}
+
+.service-status div {
+  display: grid;
+  gap: 2px;
+}
+
+.service-status span {
+  font-size: 13px;
+}
+
+.service-status button {
+  align-self: center;
+  min-height: 38px;
+  padding: 0 12px;
+  color: #552e2b;
+  background: #fffaf7;
+  border: 1px solid #d9aaa1;
+  border-radius: 4px;
+}
+
+@media (max-width: 430px) {
+  .service-status {
+    grid-template-columns: 1fr;
+  }
+
+  .service-status button {
+    justify-self: start;
+  }
+}
+
 label {
   display: grid;
   gap: 6px;
@@ -2472,6 +2556,13 @@ h1, h2, .invitation-title, .venue-date-block strong, .venue-name {
   letter-spacing: 0;
 }
 
+.admin-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: 8px;
+}
+
 .admin-logout {
   min-height: 42px;
   padding: 0 14px;
@@ -2573,11 +2664,17 @@ h1, h2, .invitation-title, .venue-date-block strong, .venue-name {
   }
 
   .admin-dashboard-head {
+    display: grid;
+    grid-template-columns: 1fr;
     align-items: start;
   }
 
   .admin-dashboard-head h2 {
     font-size: 31px;
+  }
+
+  .admin-head-actions {
+    justify-content: start;
   }
 
   .bgm-settings {

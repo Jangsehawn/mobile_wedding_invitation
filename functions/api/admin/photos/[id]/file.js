@@ -9,7 +9,8 @@ export async function onRequestGet(context) {
     );
     const photo = rows[0];
     if (!photo) return fail("사진을 찾을 수 없습니다.", 404);
-    if (!await requireMember(context, photo.wedding_id)) return fail("관리자 권한이 없습니다.", 403);
+    const member = await requireMember(context, photo.wedding_id);
+    if (!member.ok) return fail(member.status === 401 ? "로그인이 필요합니다." : "관리자 권한이 없습니다.", member.status);
     const object = await context.env.MEDIA.get(photo.object_key);
     if (!object) return fail("파일을 찾을 수 없습니다.", 404);
     const headers = new Headers({ "Cache-Control": "private, no-store" });

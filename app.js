@@ -157,13 +157,15 @@ const karaokeLyrics = lyricLines.map((line, index) => ({
   end: lyricEndSeconds[index]
 }));
 
+const localMode = window.WQ_RUNTIME?.apiMode === "local";
 const state = {
   selectedMission: missions[0][0],
-  rsvps: JSON.parse(localStorage.getItem("wq_rsvps") || "[]"),
-  guestbook: JSON.parse(localStorage.getItem("wq_guestbook") || "[]"),
-  photos: JSON.parse(localStorage.getItem("wq_photos") || "[]"),
+  rsvps: localMode ? JSON.parse(localStorage.getItem("wq_rsvps") || "[]") : [],
+  guestbook: localMode ? JSON.parse(localStorage.getItem("wq_guestbook") || "[]") : [],
+  photos: localMode ? JSON.parse(localStorage.getItem("wq_photos") || "[]") : [],
   storyPhotos: [],
-  cloudEnabled: false
+  cloudEnabled: false,
+  cloudRequired: !localMode
 };
 
 const $ = (selector) => document.querySelector(selector);
@@ -242,6 +244,26 @@ function toast(message) {
   node.textContent = message;
   node.classList.add("show");
   window.setTimeout(() => node.classList.remove("show"), 2200);
+}
+
+function setSubmissionAvailability(available, showError = false) {
+  if (!state.cloudRequired) return;
+  const status = $("#serviceStatus");
+  status.hidden = !showError;
+  [$("#rsvpForm"), $("#photoForm")].forEach((form) => {
+    form.setAttribute("aria-busy", String(!available));
+    form.querySelectorAll("button, input, select, textarea").forEach((control) => {
+      control.disabled = !available;
+    });
+  });
+  $("#adminLoginForm").querySelectorAll("button, input").forEach((control) => {
+    control.disabled = !available;
+  });
+}
+
+function resetFormTiming(form) {
+  const field = form.elements.loadedAt;
+  if (field) field.value = String(Date.now());
 }
 
 function setView(viewId) {
@@ -623,14 +645,16 @@ async function initializeBgm() {
   const savedVolume = Number(localStorage.getItem("wq_bgm_volume") || 0.35);
   bgmAudio.volume = Number.isFinite(savedVolume) ? savedVolume : 0.35;
   $("#bgmVolume").value = String(bgmAudio.volume);
-  try {
-    const customBgm = await readMediaSetting("bgm");
-    if (customBgm?.file) {
-      await applyBgmSource(customBgm.file, customBgm.name || "사용자 배경음악.mp3");
-      return;
+  if (localMode) {
+    try {
+      const customBgm = await readMediaSetting("bgm");
+      if (customBgm?.file) {
+        await applyBgmSource(customBgm.file, customBgm.name || "사용자 배경음악.mp3");
+        return;
+      }
+    } catch (_error) {
+      toast("저장된 배경음악을 불러오지 못했습니다.");
     }
-  } catch (_error) {
-    toast("저장된 배경음악을 불러오지 못했습니다.");
   }
   await applyBgmSource(defaultBgmSource, "기본 배경음악");
 }
@@ -679,8 +703,12 @@ async function loadCloudDashboard() {
 
 async function initializeCloud() {
   if (!cloud) return;
+  if (state.cloudRequired) setSubmissionAvailability(false);
   state.cloudEnabled = await cloud.connect();
-  if (!state.cloudEnabled) return;
+  if (!state.cloudEnabled) {
+    setSubmissionAvailability(false, state.cloudRequired);
+    return;
+  }
   try {
     const result = await cloud.getWedding();
     const remote = result.wedding?.config || {};
@@ -701,9 +729,12 @@ async function initializeCloud() {
     render();
     updateCountdown();
     updateAdminAccess();
+    setSubmissionAvailability(true);
     await loadCloudDashboard();
   } catch (error) {
     console.warn("Wedding Quest cloud initialization failed", error);
+    state.cloudEnabled = false;
+    setSubmissionAvailability(false, state.cloudRequired);
   }
 }
 
@@ -821,15 +852,20 @@ function loadImageFile(file) {
   });
 }
 
-async function compressGuestbookPhoto(file) {
+async function compressGuestbookPhoto(file, maxEdge = 1280, quality = 0.78) {
   const image = await loadImageFile(file);
-  const maxEdge = 1280;
   const scale = Math.min(1, maxEdge / Math.max(image.naturalWidth, image.naturalHeight));
   const canvas = document.createElement("canvas");
   canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
   canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
   canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height);
-  return canvas.toDataURL("image/jpeg", 0.78);
+  return canvas.toDataURL("image/jpeg", quality);
+}
+
+async function compressGalleryPhoto(file) {
+  const dataUrl = await compressGuestbookPhoto(file, 1800, 0.84);
+  const blob = await fetch(dataUrl).then((response) => response.blob());
+  return new File([blob], file.name.replace(/\.[^.]+$/, ".jpg"), { type: "image/jpeg" });
 }
 
 document.addEventListener("click", async (event) => {
@@ -894,6 +930,10 @@ $("#rsvpForm").addEventListener("submit", async (event) => {
   event.preventDefault();
   const form = event.currentTarget;
   const values = formDataObject(form);
+  if (state.cloudRequired && !state.cloudEnabled) {
+    toast("현재 온라인 접수를 사용할 수 없습니다. 잠시 후 다시 시도해 주세요.");
+    return;
+  }
   try {
     if (state.cloudEnabled) {
       await cloud.submitRsvp(window.WQ_RUNTIME.weddingSlug, values);
@@ -903,6 +943,7 @@ $("#rsvpForm").addEventListener("submit", async (event) => {
       render();
     }
     form.reset();
+    resetFormTiming(form);
     toast("참석 여부가 저장되었습니다.");
   } catch (error) {
     toast(error.message || "참석 여부를 저장하지 못했습니다.");
@@ -915,6 +956,22 @@ $("#photoForm").addEventListener("submit", async (event) => {
   const data = formDataObject(form);
   const files = Array.from(form.photo.files).slice(0, 10);
   if (!files.length) return;
+  if (state.cloudRequired && !state.cloudEnabled) {
+    toast("현재 사진 접수를 사용할 수 없습니다. 잠시 후 다시 시도해 주세요.");
+    return;
+  }
+  if (data.isPublic === "true" && data.publicationConsent !== "true") {
+    toast("사진 공개에 동의하거나 공개 여부를 비공개로 선택해 주세요.");
+    return;
+  }
+  const invalidFile = files.find((file) => (
+    !["image/jpeg", "image/png", "image/webp"].includes(file.type)
+    || file.size > 10 * 1024 * 1024
+  ));
+  if (invalidFile) {
+    toast("각 사진은 10MB 이하 JPG, PNG, WebP 파일이어야 합니다.");
+    return;
+  }
   const submitButton = form.querySelector('[type="submit"]');
   submitButton.disabled = true;
   submitButton.textContent = "사진 처리 중...";
@@ -930,6 +987,7 @@ $("#photoForm").addEventListener("submit", async (event) => {
         await cloud.submitPhoto(window.WQ_RUNTIME.weddingSlug, data, upload);
       }
       form.reset();
+      resetFormTiming(form);
       $("#photoFileHint").textContent = "한 번에 최대 10장까지 선택할 수 있습니다.";
       toast(`${dataUrls.length}장의 사진을 등록했습니다. 관리자 승인 후 공개됩니다.`);
       return;
@@ -954,6 +1012,7 @@ $("#photoForm").addEventListener("submit", async (event) => {
       throw new Error("저장 공간이 부족합니다. 사진 수를 줄여 다시 시도해 주세요.");
     }
     form.reset();
+    resetFormTiming(form);
     $("#photoFileHint").textContent = "한 번에 최대 10장까지 선택할 수 있습니다.";
     render();
     toast(`${newPhotos.length}장의 사진을 등록했습니다. 관리자 승인 후 공개됩니다.`);
@@ -1017,6 +1076,10 @@ $("#gameMusicToggle").addEventListener("click", async () => {
 $("#adminLoginForm").addEventListener("submit", async (event) => {
   event.preventDefault();
   const credentials = formDataObject(event.currentTarget);
+  if (state.cloudRequired && !state.cloudEnabled) {
+    $("#adminLoginError").textContent = "현재 관리자 서버에 연결할 수 없습니다.";
+    return;
+  }
   if (state.cloudEnabled) {
     try {
       await cloud.login(credentials.username, credentials.password);
@@ -1046,6 +1109,49 @@ $("#adminLogout").addEventListener("click", () => {
   if (state.cloudEnabled) cloud.logout();
   sessionStorage.removeItem("wq_admin_authenticated");
   updateAdminAccess();
+});
+
+window.addEventListener("wq:session-expired", () => {
+  updateAdminAccess();
+  $("#adminLoginError").textContent = "로그인 세션이 만료되었습니다. 다시 로그인해 주세요.";
+  toast("관리자 로그인이 만료되었습니다.");
+});
+
+window.addEventListener("wq:service-unavailable", () => {
+  if (!state.cloudRequired) return;
+  state.cloudEnabled = false;
+  setSubmissionAvailability(false, true);
+});
+
+$("#retryService").addEventListener("click", async (event) => {
+  event.currentTarget.disabled = true;
+  event.currentTarget.textContent = "연결 중...";
+  await initializeCloud();
+  event.currentTarget.disabled = false;
+  event.currentTarget.textContent = "다시 연결";
+});
+
+$("#downloadRsvpCsv").addEventListener("click", () => {
+  const escapeCsv = (value) => `"${String(value ?? "").replaceAll('"', '""')}"`;
+  const rows = [
+    ["이름", "구분", "참석 여부", "식사 여부", "동행 인원", "축하 메시지", "접수 시각"],
+    ...state.rsvps.map((item) => [
+      item.name,
+      item.side,
+      item.attending,
+      item.meal,
+      item.companions,
+      item.message,
+      item.created_at || item.createdAt
+    ])
+  ];
+  const csv = `\uFEFF${rows.map((row) => row.map(escapeCsv).join(",")).join("\r\n")}`;
+  const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `wedding-rsvp-${new Date().toISOString().slice(0, 10)}.csv`;
+  link.click();
+  URL.revokeObjectURL(url);
 });
 
 $("#bgmFile").addEventListener("change", async (event) => {
@@ -1111,16 +1217,18 @@ $("#storyPhotoFiles").addEventListener("change", async (event) => {
     return;
   }
   try {
+    const optimizedFiles = [];
+    for (const file of selectedFiles) optimizedFiles.push(await compressGalleryPhoto(file));
     if (state.cloudEnabled) {
       const uploaded = [];
-      for (let index = 0; index < selectedFiles.length; index += 1) {
+      for (let index = 0; index < optimizedFiles.length; index += 1) {
         const result = await cloud.uploadMedia(
           window.WQ_RUNTIME.weddingSlug,
           "gallery",
-          selectedFiles[index],
+          optimizedFiles[index],
           state.storyPhotos.length + index
         );
-        uploaded.push({ src: result.media.public_url, name: selectedFiles[index].name });
+        uploaded.push({ src: result.media.public_url, name: optimizedFiles[index].name });
       }
       state.storyPhotos = [...state.storyPhotos, ...uploaded].slice(0, 30);
       renderStoryGallery();
@@ -1131,7 +1239,7 @@ $("#storyPhotoFiles").addEventListener("change", async (event) => {
     }
     state.storyPhotos = [
       ...state.storyPhotos,
-      ...selectedFiles.map((file) => ({ file, name: file.name }))
+      ...optimizedFiles.map((file) => ({ file, name: file.name }))
     ].slice(0, 30);
     await writeMediaSetting("storyPhotos", state.storyPhotos);
     renderStoryGallery();
@@ -1224,13 +1332,15 @@ document.addEventListener("pointerdown", (event) => {
 }, { once: true, capture: true });
 
 applyWeddingConfig();
+resetFormTiming($("#rsvpForm"));
+resetFormTiming($("#photoForm"));
 updateCountdown();
 window.setInterval(updateCountdown, 60000);
 render();
 updateAdminAccess();
 renderMemoryFragments();
 initializeBgm();
-initializeStoryPhotos();
+if (!state.cloudRequired) initializeStoryPhotos();
 initializeScrollReveal();
 initializeCloud();
 

@@ -1,11 +1,10 @@
-const CACHE = "wedding-quest-v30";
+const CACHE = "wedding-quest-v33";
 const CORE_ASSETS = [
-  "./",
   "./index.html",
-  "./styles.css?v=27",
-  "./wedding-config.js?v=2",
-  "./cloud-client.js?v=2",
-  "./app.js?v=30",
+  "./styles.css?v=30",
+  "./wedding-config.js?v=3",
+  "./cloud-client.js?v=4",
+  "./app.js?v=32",
   "./manifest.webmanifest",
   "./icon.svg",
   "./assets/wedding-hero.jpg",
@@ -30,7 +29,7 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
-  if (url.pathname.startsWith("/api/")) return;
+  if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/i/")) return;
   event.respondWith(
     caches.match(event.request).then((cached) => cached || fetch(event.request).then((response) => {
       if (response.ok) {

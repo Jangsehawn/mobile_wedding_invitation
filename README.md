@@ -46,10 +46,21 @@ Wedding Quest는 모바일 청첩장, 하객 참여형 사진 방명록, 음악�
 ### 관리자
 
 - 이메일과 비밀번호 로그인
+- access token 만료 전 자동 세션 갱신
 - RSVP 조회
+- 참석 명단 CSV 다운로드
 - 하객 사진 승인 및 삭제
 - 웨딩 갤러리 사진 최대 30장 관리
 - MP3 배경음악 변경
+
+### 운영 보호
+
+- 외부 배포 환경에서 API 장애 시 로컬 저장으로 잘못 전환하지 않음
+- 개인정보 수집 및 사진 공개 동의 기록
+- IP 원문을 저장하지 않는 해시 기반 요청 제한
+- 파일 확장자가 아닌 실제 파일 헤더 검증
+- 관리자 승인·삭제·미디어 변경 감사 로그
+- CSP와 브라우저 보안 헤더
 
 ## 기술 구성
 
@@ -71,7 +82,7 @@ flowchart LR
   C --> E[Cloudflare R2]
 ```
 
-계정 키가 설정되지 않은 로컬 환경에서는 `localStorage`와 `IndexedDB`를 사용합니다. Cloudflare 환경 변수가 설정된 배포 환경에서는 같은 화면이 자동으로 Supabase와 R2 API를 사용합니다.
+`localhost`에서는 `localStorage`와 `IndexedDB`를 사용합니다. 외부 도메인에서는 Supabase와 R2 API 연결을 필수로 사용하며, 서버 연결 실패 시 로컬 저장으로 잘못 전환하지 않습니다.
 
 ## 로컬 실행
 
@@ -113,7 +124,7 @@ window.WQ_WEDDING = {
 
 다음 단계는 Supabase 프로젝트와 Cloudflare Pages/R2 리소스를 만든 뒤 환경 변수를 연결하는 작업입니다.
 
-1. Supabase 프로젝트를 만들고 `supabase/migrations/001_wedding_quest.sql`을 실행합니다.
+1. Supabase 프로젝트를 만들고 `supabase/migrations/001_wedding_quest.sql`, `002_production_hardening.sql`을 순서대로 실행합니다.
 2. Supabase Auth에서 관리자 이메일·비밀번호 계정을 만듭니다.
 3. Cloudflare R2에 운영 및 미리보기 버킷을 만듭니다.
 4. 이 GitHub 저장소를 Cloudflare Pages 프로젝트에 연결합니다.
@@ -126,6 +137,8 @@ window.WQ_WEDDING = {
 SUPABASE_URL=https://PROJECT_REF.supabase.co
 SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
 SUPABASE_SECRET_KEY=sb_secret_...
+RATE_LIMIT_SALT=충분히-긴-무작위-문자열
+WEDDING_SLUG=sehwan-jayoung
 ```
 
 `SUPABASE_SECRET_KEY`는 브라우저 코드나 GitHub 저장소에 커밋하지 않고 Cloudflare 환경 변수에만 저장해야 합니다. 자세한 과정은 [DEPLOYMENT.md](DEPLOYMENT.md)를 참고하세요.

@@ -4,10 +4,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#24312f" />
-    <title>Wedding Quest</title>
+    <meta name="description" content="장세환과 윤자영의 결혼식에 초대합니다. 2027년 3월 6일 더에스비." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="세환 ♥ 자영, 결혼합니다" />
+    <meta property="og:description" content="2027년 3월 6일 토요일 오후 1시 · 더에스비" />
+    <meta property="og:url" content="__WQ_PAGE_URL__" />
+    <meta property="og:image" content="__WQ_OG_IMAGE__" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="세환 ♥ 자영, 결혼합니다" />
+    <meta name="twitter:description" content="2027년 3월 6일 토요일 오후 1시 · 더에스비" />
+    <meta name="twitter:image" content="__WQ_OG_IMAGE__" />
+    <base href="/" />
+    <title>세환 ♥ 자영 | Wedding Quest</title>
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <link rel="manifest" href="manifest.webmanifest" />
-    <link rel="stylesheet" href="styles.css?v=27" />
+    <link rel="stylesheet" href="styles.css?v=30" />
   </head>
   <body>
     <div class="app-shell">
@@ -23,6 +35,10 @@
       </header>
 
       <main>
+        <div id="serviceStatus" class="service-status" role="alert" hidden>
+          <div><strong>현재 온라인 접수가 원활하지 않습니다.</strong><span>잠시 후 다시 시도해 주세요. 예식 정보와 이야기는 계속 볼 수 있습니다.</span></div>
+          <button id="retryService" type="button">다시 연결</button>
+        </div>
         <section id="normal" class="view active invitation-view">
           <section class="invitation-hero" aria-labelledby="coupleNames">
             <figure class="hero-photo-wrap">
@@ -151,12 +167,16 @@
           <div class="forms-grid">
             <form id="rsvpForm" class="panel form-panel">
               <h3>참석 여부 알려주기</h3>
+              <input class="form-trap" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <input name="loadedAt" type="hidden" />
               <label>이름<input name="name" required autocomplete="name" /></label>
               <label>구분<select name="side"><option>신랑측</option><option>신부측</option></select></label>
               <label>참석 여부<select name="attending"><option>참석</option><option>불참</option><option>미정</option></select></label>
               <label>식사 여부<select name="meal"><option>식사함</option><option>식사 안 함</option><option>미정</option></select></label>
               <label>동행 인원<input name="companions" type="number" min="0" value="0" /></label>
               <label class="wide">축하 메시지<textarea name="message" rows="3"></textarea></label>
+              <label class="wide consent-field"><input name="privacyConsent" type="checkbox" value="true" required /><span>참석 확인을 위한 개인정보 수집·이용에 동의합니다.</span></label>
+              <small class="wide privacy-note">수집 항목: 이름, 참석·식사 여부, 동행 인원, 메시지 · 보관 기한: 2027년 6월 6일</small>
               <button class="primary wide" type="submit">참석 의사 보내기</button>
             </form>
 
@@ -167,6 +187,8 @@
                 <p>결혼식의 한 장면과 축하 메시지를 함께 남겨주세요.</p>
               </div>
               <label>이름<input name="name" required /></label>
+              <input class="form-trap" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <input name="loadedAt" type="hidden" />
               <label>사진 주제<select name="category" id="photoCategory"></select></label>
               <label class="wide photo-file-field">
                 사진
@@ -175,6 +197,9 @@
               </label>
               <label class="wide">축하 메시지<textarea name="caption" required maxlength="120" rows="4"></textarea></label>
               <label>공개 여부<select name="isPublic"><option value="true">공개</option><option value="false">비공개</option></select></label>
+              <label class="wide consent-field"><input name="privacyConsent" type="checkbox" value="true" required /><span>사진과 메시지 저장 및 관리자 확인에 동의합니다.</span></label>
+              <label class="wide consent-field"><input name="publicationConsent" type="checkbox" value="true" /><span>공개 선택 시 승인된 사진이 청첩장에 표시되는 것에 동의합니다.</span></label>
+              <small class="wide privacy-note">사진과 작성자 이름은 관리자 확인 후 공개되며 2027년 6월 6일까지 보관됩니다.</small>
               <button class="primary" type="submit">사진과 글 남기기</button>
             </form>
           </div>
@@ -288,7 +313,10 @@
                 <p class="eyebrow">Admin Dashboard</p>
                 <h2>청첩장 관리</h2>
               </div>
-              <button id="adminLogout" class="admin-logout" type="button">로그아웃</button>
+              <div class="admin-head-actions">
+                <button id="downloadRsvpCsv" class="admin-logout" type="button">참석 명단 CSV</button>
+                <button id="adminLogout" class="admin-logout" type="button">로그아웃</button>
+              </div>
             </div>
             <article class="panel bgm-settings">
               <div>
@@ -332,8 +360,8 @@
     <button id="bgmToggle" class="bgm-toggle" type="button" aria-label="배경음악 재생">BGM</button>
     <button class="admin-fab" type="button" data-view="admin" aria-label="관리자 페이지 열기">관리</button>
     <div id="toast" role="status" aria-live="polite"></div>
-    <script src="wedding-config.js?v=2"></script>
-    <script src="cloud-client.js?v=2"></script>
-    <script src="app.js?v=30"></script>
+    <script src="wedding-config.js?v=3"></script>
+    <script src="cloud-client.js?v=4"></script>
+    <script src="app.js?v=32"></script>
   </body>
 </html>
