@@ -48,7 +48,7 @@ values (
 on conflict (wedding_id, user_id) do update set role = excluded.role;
 ```
 
-로컬 개발에서만 `admin / weddingquest`를 사용한다. 공개 페이지에서는 Supabase Auth 계정만 허용한다.
+공개 페이지와 로컬 개발 모두 `admin / weddingquest`를 사용한다. 공개 페이지에서는 `admin`이 Supabase Auth의 `admin@weddingquest.local` 계정으로 매핑되며, 갱신 토큰은 로그아웃할 때까지 브라우저에 유지된다.
 
 ## 4. GitHub Pages
 

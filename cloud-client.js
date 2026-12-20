@@ -8,7 +8,14 @@
 
   function readSession() {
     try {
-      return JSON.parse(sessionStorage.getItem(sessionKey) || "null");
+      const persistentSession = localStorage.getItem(sessionKey);
+      if (persistentSession) return JSON.parse(persistentSession);
+
+      const legacySession = sessionStorage.getItem(sessionKey);
+      if (!legacySession) return null;
+      localStorage.setItem(sessionKey, legacySession);
+      sessionStorage.removeItem(sessionKey);
+      return JSON.parse(legacySession);
     } catch (_error) {
       return null;
     }
@@ -21,11 +28,12 @@
       refreshToken: payload.refresh_token || current.refreshToken,
       expiresAt: Date.now() + Math.max(60, Number(payload.expires_in) || 3600) * 1000
     };
-    sessionStorage.setItem(sessionKey, JSON.stringify(session));
+    localStorage.setItem(sessionKey, JSON.stringify(session));
     return session;
   }
 
   function clearSession(notify = false) {
+    localStorage.removeItem(sessionKey);
     sessionStorage.removeItem(sessionKey);
     if (notify) window.dispatchEvent(new CustomEvent("wq:session-expired"));
   }

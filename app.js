@@ -174,6 +174,7 @@ const bgmAudio = $("#bgmAudio");
 const bgmToggle = $("#bgmToggle");
 const defaultBgmSource = weddingConfig.media?.bgm || "assets/wedding-bgm.mp3";
 const adminCredentials = { username: "admin", password: "weddingquest" };
+const cloudAdminEmail = "admin@weddingquest.local";
 let customBgmUrl = null;
 let bgmWasPausedByUser = false;
 let storyPhotoUrls = [];
@@ -569,7 +570,8 @@ function renderAdmin() {
 function updateAdminAccess() {
   const isLoggedIn = state.cloudEnabled
     ? cloud.hasSession()
-    : sessionStorage.getItem("wq_admin_authenticated") === "true";
+    : localStorage.getItem("wq_admin_authenticated") === "true"
+      || sessionStorage.getItem("wq_admin_authenticated") === "true";
   $("#adminLogin").hidden = isLoggedIn;
   $("#adminDashboard").hidden = !isLoggedIn;
 }
@@ -1082,7 +1084,9 @@ $("#adminLoginForm").addEventListener("submit", async (event) => {
   }
   if (state.cloudEnabled) {
     try {
-      await cloud.login(credentials.username, credentials.password);
+      const loginId = credentials.username.trim().toLowerCase();
+      const loginEmail = loginId === adminCredentials.username ? cloudAdminEmail : loginId;
+      await cloud.login(loginEmail, credentials.password);
       $("#adminLoginError").textContent = "";
       event.currentTarget.reset();
       updateAdminAccess();
@@ -1098,7 +1102,7 @@ $("#adminLoginForm").addEventListener("submit", async (event) => {
     $("#adminLoginError").textContent = "아이디 또는 비밀번호를 확인해주세요.";
     return;
   }
-  sessionStorage.setItem("wq_admin_authenticated", "true");
+  localStorage.setItem("wq_admin_authenticated", "true");
   $("#adminLoginError").textContent = "";
   event.currentTarget.reset();
   updateAdminAccess();
@@ -1107,6 +1111,7 @@ $("#adminLoginForm").addEventListener("submit", async (event) => {
 
 $("#adminLogout").addEventListener("click", () => {
   if (state.cloudEnabled) cloud.logout();
+  localStorage.removeItem("wq_admin_authenticated");
   sessionStorage.removeItem("wq_admin_authenticated");
   updateAdminAccess();
 });
