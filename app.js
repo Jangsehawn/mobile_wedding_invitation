@@ -1209,38 +1209,46 @@ $("#bgmVolume").addEventListener("input", (event) => {
 });
 
 $("#storyPhotoFiles").addEventListener("change", async (event) => {
+  const input = event.target;
   const availableSlots = 30 - state.storyPhotos.length;
-  const selectedFiles = Array.from(event.target.files).slice(0, Math.max(0, availableSlots));
+  const selectedFiles = Array.from(input.files).slice(0, Math.max(0, availableSlots));
   if (!selectedFiles.length) {
     toast("사진은 최대 30장까지 등록할 수 있습니다.");
-    event.target.value = "";
+    input.value = "";
     return;
   }
   const invalidFile = selectedFiles.find((file) => !file.type.startsWith("image/") || file.size > 8 * 1024 * 1024);
   if (invalidFile) {
     toast("각 사진은 8MB 이하의 이미지 파일이어야 합니다.");
-    event.target.value = "";
+    input.value = "";
     return;
   }
+  input.disabled = true;
+  let uploadedCount = 0;
+  let duplicateCount = 0;
   try {
     const optimizedFiles = [];
     for (const file of selectedFiles) optimizedFiles.push(await compressGalleryPhoto(file));
     if (state.cloudEnabled) {
-      const uploaded = [];
       for (let index = 0; index < optimizedFiles.length; index += 1) {
         const result = await cloud.uploadMedia(
           window.WQ_RUNTIME.weddingSlug,
           "gallery",
           optimizedFiles[index],
-          state.storyPhotos.length + index
+          state.storyPhotos.length
         );
-        uploaded.push({ src: result.media.public_url, name: optimizedFiles[index].name });
+        const src = result.media.public_url;
+        if (result.duplicate || state.storyPhotos.some((item) => (item.src || item.public_url) === src)) {
+          duplicateCount += 1;
+          continue;
+        }
+        state.storyPhotos.push({ src, name: optimizedFiles[index].name });
+        uploadedCount += 1;
+        renderStoryGallery();
+        renderAdmin();
       }
-      state.storyPhotos = [...state.storyPhotos, ...uploaded].slice(0, 30);
-      renderStoryGallery();
-      renderAdmin();
-      toast(`${uploaded.length}장의 사진을 추가했습니다.`);
-      event.target.value = "";
+      const duplicateMessage = duplicateCount ? ` · 중복 ${duplicateCount}장 제외` : "";
+      toast(`${uploadedCount}장의 사진을 추가했습니다.${duplicateMessage}`);
       return;
     }
     state.storyPhotos = [
@@ -1251,10 +1259,13 @@ $("#storyPhotoFiles").addEventListener("change", async (event) => {
     renderStoryGallery();
     renderAdmin();
     toast(`${selectedFiles.length}장의 사진을 추가했습니다.`);
-  } catch (_error) {
-    toast("사진을 저장하지 못했습니다.");
+  } catch (error) {
+    const progress = uploadedCount ? `${uploadedCount}장은 저장됨 · ` : "";
+    toast(`${progress}${error.message || "사진을 저장하지 못했습니다."}`);
+  } finally {
+    input.disabled = false;
+    input.value = "";
   }
-  event.target.value = "";
 });
 
 $("#resetStoryPhotos").addEventListener("click", async () => {

@@ -314,14 +314,24 @@ async function handleMedia(request: Request, path: string) {
   if (!(file instanceof File) || file.size > max) return fail("업로드할 파일 형식이나 크기를 확인해 주세요.");
   const mimeType = await detectFileType(file);
   if (!mimeType || (type === "bgm" ? mimeType !== "audio/mpeg" : !["image/jpeg", "image/png", "image/webp"].includes(mimeType))) return fail("파일의 실제 형식을 확인해 주세요.");
+  const extension = type === "bgm" ? "mp3" : ({ "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" } as Record<string, string>)[mimeType];
+  let objectKey = "";
+  if (type === "gallery") {
+    const digest = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
+    const contentHash = [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+    objectKey = `${wedding.id}/gallery/${contentHash}.${extension}`;
+    const existing = await db(`/media_assets?object_key=eq.${encodeURIComponent(objectKey)}&select=*&limit=1`);
+    if (existing[0]) return json({ media: existing[0], duplicate: true });
+    const gallery = await db(`/media_assets?wedding_id=eq.${wedding.id}&media_type=eq.gallery&select=id`);
+    if (gallery.length >= 30) return fail("사진은 최대 30장까지 등록할 수 있습니다.", 409);
+  }
   if (type === "bgm") {
     const old = await db(`/media_assets?wedding_id=eq.${wedding.id}&media_type=eq.bgm&select=id,object_key`);
     await Promise.all(old.map((row: any) => removeObject(PUBLIC_BUCKET, row.object_key)));
     await db(`/media_assets?wedding_id=eq.${wedding.id}&media_type=eq.bgm`, { method: "DELETE", headers: { Prefer: "return=minimal" } });
+    objectKey = `${wedding.id}/bgm/${crypto.randomUUID()}.${extension}`;
   }
-  const extension = type === "bgm" ? "mp3" : ({ "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" } as Record<string, string>)[mimeType];
   const id = crypto.randomUUID();
-  const objectKey = `${wedding.id}/${type}/${id}.${extension}`;
   await upload(PUBLIC_BUCKET, objectKey, file, mimeType);
   const row = { id, wedding_id: wedding.id, media_type: type, object_key: objectKey, public_url: publicUrl(objectKey), mime_type: mimeType, byte_size: file.size, sort_order: Math.max(0, Number(form?.get("sortOrder")) || 0), status: "approved" };
   const inserted = await db("/media_assets", { method: "POST", headers: { Prefer: "return=representation" }, body: JSON.stringify(row) });
