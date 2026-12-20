@@ -1077,7 +1077,8 @@ $("#gameMusicToggle").addEventListener("click", async () => {
 
 $("#adminLoginForm").addEventListener("submit", async (event) => {
   event.preventDefault();
-  const credentials = formDataObject(event.currentTarget);
+  const form = event.currentTarget;
+  const credentials = formDataObject(form);
   if (state.cloudRequired && !state.cloudEnabled) {
     $("#adminLoginError").textContent = "현재 관리자 서버에 연결할 수 없습니다.";
     return;
@@ -1088,7 +1089,7 @@ $("#adminLoginForm").addEventListener("submit", async (event) => {
       const loginEmail = loginId === adminCredentials.username ? cloudAdminEmail : loginId;
       await cloud.login(loginEmail, credentials.password);
       $("#adminLoginError").textContent = "";
-      event.currentTarget.reset();
+      form.reset();
       updateAdminAccess();
       await loadCloudDashboard();
     } catch (error) {
@@ -1104,7 +1105,7 @@ $("#adminLoginForm").addEventListener("submit", async (event) => {
   }
   localStorage.setItem("wq_admin_authenticated", "true");
   $("#adminLoginError").textContent = "";
-  event.currentTarget.reset();
+  form.reset();
   updateAdminAccess();
   renderAdmin();
 });
