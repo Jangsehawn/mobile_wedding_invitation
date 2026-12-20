@@ -1,10 +1,10 @@
-const CACHE = "wedding-quest-v34";
+const CACHE = "wedding-quest-v35";
 const CORE_ASSETS = [
   "./index.html",
   "./styles.css?v=30",
   "./wedding-config.js?v=3",
-  "./cloud-client.js?v=4",
-  "./app.js?v=32",
+  "./cloud-client.js?v=5",
+  "./app.js?v=33",
   "./manifest.webmanifest",
   "./icon.svg",
   "./assets/wedding-hero.jpg",
