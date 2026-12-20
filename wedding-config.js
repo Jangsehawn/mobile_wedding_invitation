@@ -41,7 +41,9 @@ window.WQ_WEDDING = {
 
 window.WQ_RUNTIME = {
   apiMode: ["localhost", "127.0.0.1", ""].includes(window.location.hostname) ? "local" : "cloud",
-  apiBase: "/api",
+  supabaseUrl: "https://cdaupcaukqnkfqplhkro.supabase.co",
+  supabasePublishableKey: "sb_publishable_9933AKOxUfgY2pg7Fhp4Og_UU0QqEpQ",
+  apiBase: "https://cdaupcaukqnkfqplhkro.supabase.co/functions/v1/wedding-api",
   weddingSlug: window.WQ_WEDDING.slug,
-  sharePath: `/i/${window.WQ_WEDDING.slug}`
+  sharePath: window.location.pathname
 };

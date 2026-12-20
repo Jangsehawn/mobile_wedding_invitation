@@ -33,4 +33,4 @@ on public.admin_audit_logs (wedding_id, created_at desc);
 alter table public.request_events enable row level security;
 alter table public.admin_audit_logs enable row level security;
 
--- 브라우저 직접 접근 정책은 만들지 않는다. 두 테이블은 Pages Functions의 secret key로만 사용한다.
+-- 브라우저 직접 접근 정책은 만들지 않는다. 두 테이블은 Edge Function의 service role로만 사용한다.

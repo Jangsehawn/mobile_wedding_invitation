@@ -1,0 +1,4 @@
+project_id = "cdaupcaukqnkfqplhkro"
+
+[functions.wedding-api]
+verify_jwt = false

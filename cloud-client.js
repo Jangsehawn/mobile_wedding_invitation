@@ -1,6 +1,7 @@
 (function initializeWeddingQuestCloud() {
   const runtime = window.WQ_RUNTIME || {};
   const base = String(runtime.apiBase || "/api").replace(/\/$/, "");
+  const publishableKey = String(runtime.supabasePublishableKey || "");
   const sessionKey = "wq_cloud_session";
   let enabled = false;
   let refreshPromise = null;
@@ -67,6 +68,7 @@
   async function request(path, options = {}) {
     const { auth = true, retry = true, ...fetchOptions } = options;
     const headers = new Headers(fetchOptions.headers || {});
+    if (publishableKey) headers.set("apikey", publishableKey);
     if (auth) {
       const token = await validAccessToken();
       if (token) headers.set("Authorization", `Bearer ${token}`);
@@ -94,6 +96,7 @@
 
   async function requestBlob(path, retry = true) {
     const headers = new Headers();
+    if (publishableKey) headers.set("apikey", publishableKey);
     const token = await validAccessToken();
     if (token) headers.set("Authorization", `Bearer ${token}`);
     let response;

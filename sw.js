@@ -1,4 +1,4 @@
-const CACHE = "wedding-quest-v33";
+const CACHE = "wedding-quest-v34";
 const CORE_ASSETS = [
   "./index.html",
   "./styles.css?v=30",
@@ -29,7 +29,7 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
-  if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/i/")) return;
+  if (url.origin.includes("supabase.co")) return;
   event.respondWith(
     caches.match(event.request).then((cached) => cached || fetch(event.request).then((response) => {
       if (response.ok) {
